@@ -39,6 +39,9 @@ The catalogue is a plan and metadata structure; final licensed artwork and anima
 ## Production architecture and release gates
 See [docs/PRODUCTION_ARCHITECTURE_AND_RELEASE_GATES.md](docs/PRODUCTION_ARCHITECTURE_AND_RELEASE_GATES.md) for service boundaries, proposed API contracts, security requirements and the release checklist.
 
+## Backend API blueprint
+See [docs/API_CONTRACT_BLUEPRINT.md](docs/API_CONTRACT_BLUEPRINT.md) for the proposed secure service endpoints and server-side safeguards.
+
 ## Seven-stage delivery plan
 See [docs/SEVEN_STAGE_DELIVERY_PLAN.md](docs/SEVEN_STAGE_DELIVERY_PLAN.md) for the remaining milestones and the evidence required to mark each stage complete.
 
