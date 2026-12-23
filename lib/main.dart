@@ -45,6 +45,7 @@ class _MainShellState extends State<MainShell> {
     CreateScreen(),
     InboxScreen(),
     ProfileScreen(),
+    AssetGalleryScreen(),
   ];
 
   @override
@@ -60,6 +61,7 @@ class _MainShellState extends State<MainShell> {
           NavigationDestination(icon: Icon(Icons.add_circle_outline), selectedIcon: Icon(Icons.add_circle), label: 'Create'),
           NavigationDestination(icon: Icon(Icons.notifications_none), selectedIcon: Icon(Icons.notifications), label: 'Inbox'),
           NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+          NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), selectedIcon: Icon(Icons.auto_awesome), label: 'Assets'),
         ],
       ),
     );
@@ -270,4 +272,212 @@ class EmptyState extends StatelessWidget {
   const EmptyState({super.key, required this.icon, required this.title, required this.subtitle});
   @override
   Widget build(BuildContext context) => Center(child: Padding(padding: const EdgeInsets.all(28), child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 52, color: brand), const SizedBox(height: 16), Text(title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: ink)), const SizedBox(height: 8), Text(subtitle, textAlign: TextAlign.center, style: const TextStyle(color: muted, height: 1.5))])));
+}
+
+
+class AssetGalleryScreen extends StatefulWidget {
+  const AssetGalleryScreen({super.key});
+
+  @override
+  State<AssetGalleryScreen> createState() => _AssetGalleryScreenState();
+}
+
+class _AssetGalleryScreenState extends State<AssetGalleryScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  )..repeat(reverse: true);
+
+  int selected = 0;
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sections = ['VIP', 'SUPPORT', 'GIFTS', 'ROLES'];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
+      children: [
+        const Text('LIVEVERSE ASSETS',
+            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: ink)),
+        const SizedBox(height: 6),
+        const Text('Animated identity, badges and live gifts',
+            style: TextStyle(color: muted)),
+        const SizedBox(height: 18),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(sections.length, (i) => Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(sections[i]),
+                selected: selected == i,
+                onSelected: (_) => setState(() => selected = i),
+                selectedColor: const Color(0xFFDCEBE8),
+              ),
+            )),
+          ),
+        ),
+        const SizedBox(height: 18),
+        if (selected == 0) _vipGallery(),
+        if (selected == 1) _supportGallery(),
+        if (selected == 2) _giftGallery(),
+        if (selected == 3) _roleGallery(),
+        const SizedBox(height: 18),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFF4E2),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: const Text(
+            'Preview mode: these are animated UI placeholders. Final licensed artwork and 6–7 second gift animations will replace them when the asset files are ready.',
+            style: TextStyle(color: ink, height: 1.45, fontSize: 12),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _vipGallery() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('VIP FRAMES · 1–10',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
+      const SizedBox(height: 12),
+      Wrap(spacing: 12, runSpacing: 14,
+        children: List.generate(10, (i) => _badgeTile(
+          'VIP ${i + 1}', i,
+          [const Color(0xFFB9C6D4), const Color(0xFFC6A7D8), const Color(0xFFE0B76D), const Color(0xFFB77B69)][i % 4],
+          Icons.workspace_premium,
+        )),
+      ),
+    ],
+  );
+
+  Widget _supportGallery() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('SUPPORT LEVELS · 1–100',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
+      const SizedBox(height: 8),
+      const Text('Ten progression bands, with a clear level number.',
+          style: TextStyle(color: muted)),
+      const SizedBox(height: 12),
+      Wrap(spacing: 10, runSpacing: 12,
+        children: List.generate(10, (i) => _badgeTile(
+          '${(i * 10 + 1).toString().padLeft(2, '0')}–${(i == 9 ? 100 : i * 10 + 10)}',
+          i, Color.lerp(const Color(0xFF8DA7B8), const Color(0xFFE2B65F), i / 9)!,
+          Icons.shield,
+        )),
+      ),
+      const SizedBox(height: 10),
+      const Text('Level 100 · Ultimate Legend',
+          style: TextStyle(color: brand, fontWeight: FontWeight.bold)),
+    ],
+  );
+
+  Widget _roleGallery() => Wrap(spacing: 10, runSpacing: 12, children: [
+    _badgeTile('OWNER', 1, const Color(0xFFE1B65E), Icons.diamond),
+    _badgeTile('SUPER ADMIN', 2, const Color(0xFF9B8BC7), Icons.admin_panel_settings),
+    _badgeTile('ADMIN', 3, const Color(0xFF7FA9A1), Icons.verified_user),
+    _badgeTile('MODERATOR', 4, const Color(0xFF7F9EBB), Icons.shield),
+    _badgeTile('AGENCY', 5, const Color(0xFFC58D78), Icons.groups),
+    _badgeTile('CREATOR', 6, const Color(0xFFB9A1C8), Icons.star),
+  ]);
+
+  Widget _giftGallery() => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('ANIMATED LIVE GIFTS',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
+      const SizedBox(height: 12),
+      AnimatedBuilder(
+        animation: _motion,
+        builder: (context, child) {
+          final lift = 8 * _motion.value;
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFFFFE9E2), Color(0xFFFFF4D9)],
+                begin: Alignment.topLeft, end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(children: [
+              Transform.translate(
+                offset: Offset(0, -lift),
+                child: Stack(alignment: Alignment.topCenter, children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 30),
+                    child: Icon(Icons.card_giftcard, size: 94, color: Color(0xFFB83F4D)),
+                  ),
+                  Transform.translate(
+                    offset: Offset(0, -lift * .45),
+                    child: const Icon(Icons.auto_awesome, size: 42, color: Color(0xFFD6A33F)),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 8),
+              const Text('LIVE FEST CAKE',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: ink)),
+              const Text('Signature gift · target 6–7 seconds',
+                  style: TextStyle(color: muted)),
+            ]),
+          );
+        },
+      ),
+      const SizedBox(height: 12),
+      Wrap(spacing: 10, runSpacing: 10, children: [
+        _giftChip(Icons.favorite, 'Heart'),
+        _giftChip(Icons.star, 'Star'),
+        _giftChip(Icons.local_florist, 'Flower'),
+        _giftChip(Icons.workspace_premium, 'Crown'),
+        _giftChip(Icons.celebration, 'Celebration'),
+      ]),
+    ],
+  );
+
+  Widget _giftChip(IconData icon, String label) => Chip(
+    avatar: Icon(icon, color: brand, size: 18),
+    label: Text(label),
+    backgroundColor: Colors.white,
+    side: const BorderSide(color: Color(0xFFE3E8E9)),
+  );
+
+  Widget _badgeTile(String label, int tier, Color color, IconData icon) =>
+      AnimatedBuilder(
+        animation: _motion,
+        builder: (context, child) => SizedBox(
+          width: 96,
+          child: Column(children: [
+            Transform.scale(
+              scale: 1 + (_motion.value * .035),
+              child: Container(
+                width: 66, height: 66,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: color.withValues(alpha: .18),
+                  border: Border.all(color: color, width: 3),
+                  boxShadow: [BoxShadow(
+                    color: color.withValues(alpha: .20),
+                    blurRadius: 8 + tier.toDouble(),
+                  )],
+                ),
+                child: Icon(icon, color: color, size: 31),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(label, textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: ink)),
+          ]),
+        ),
+      );
 }
