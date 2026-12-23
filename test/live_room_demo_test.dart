@@ -20,6 +20,15 @@ void main() {
     expect(find.text('Visual preview · no camera stream'), findsOneWidget);
   });
 
+  testWidgets('recommended live room opens the demo preview', (tester) async {
+    await tester.pumpWidget(const LiveverseApp());
+    await tester.tap(find.text('Maya • Music & chat'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('LIVE ROOM · DEMO'), findsOneWidget);
+    expect(find.text('Visual preview · no camera stream'), findsOneWidget);
+  });
+
   testWidgets('live-room demo accepts a local comment and gift tap', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: LiveRoomDemoScreen()));
     await tester.pumpAndSettle();
