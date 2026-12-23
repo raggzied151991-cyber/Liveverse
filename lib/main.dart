@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data/asset_catalog.dart';
+import 'live/live_room_demo_screen.dart';
 
 void main() {
   runApp(const LiveverseApp());
@@ -205,7 +206,24 @@ class FollowingScreen extends StatelessWidget {
 class CreateScreen extends StatelessWidget {
   const CreateScreen({super.key});
   @override
-  Widget build(BuildContext context) => const EmptyState(icon: Icons.videocam_outlined, title: 'Create on LIVEVERSE', subtitle: 'Your live studio will be added after the streaming and safety services are connected.');
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(22), children: [
+    const SizedBox(height: 24),
+    const Icon(Icons.sensors, size: 54, color: brand),
+    const SizedBox(height: 14),
+    const Text('LIVEVERSE Studio', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900, color: ink)),
+    const SizedBox(height: 8),
+    const Text('Prepare your room and explore creator controls.', style: TextStyle(color: muted)),
+    const SizedBox(height: 22),
+    Card(elevation: 0, color: Colors.white, child: ListTile(
+      leading: const Icon(Icons.play_circle_outline, color: brand, size: 30),
+      title: const Text('Open live room preview', style: TextStyle(fontWeight: FontWeight.bold, color: ink)),
+      subtitle: const Text('Try comments, gifts, follow and guest-seat controls in demo mode.'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LiveRoomDemoScreen())),
+    )),
+    const SizedBox(height: 14),
+    const Text('Demo only: this preview does not access your camera or microphone and does not broadcast video.', style: TextStyle(color: muted, fontSize: 12, height: 1.5)),
+  ]);
 }
 
 class InboxScreen extends StatelessWidget {
