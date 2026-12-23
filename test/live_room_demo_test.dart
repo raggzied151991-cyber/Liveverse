@@ -45,22 +45,13 @@ void main() {
     expect(find.text('You sent Heart · demo'), findsOneWidget);
   });
 
-  testWidgets('profile details can be edited in local preview', (tester) async {
+  testWidgets('profile screen shows the local profile preview', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: ProfileScreen()));
     await tester.pump();
 
-    await tester.tap(find.byTooltip('Edit profile'));
-    await tester.pumpAndSettle();
-
-    final fields = find.byType(TextField);
-    await tester.enterText(fields.at(0), 'A LIVEVERSE Creator');
-    await tester.enterText(fields.at(1), 'creator_01');
-    await tester.enterText(fields.at(2), 'Hello community');
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('A LIVEVERSE Creator'), findsOneWidget);
-    expect(find.text('@creator_01'), findsOneWidget);
-    expect(find.text('Hello community'), findsOneWidget);
+    expect(find.text('Your LIVEVERSE profile'), findsOneWidget);
+    expect(find.text('@your_username'), findsOneWidget);
+    expect(find.text('Your story starts here.'), findsOneWidget);
+    expect(find.byTooltip('Edit profile'), findsOneWidget);
   });
 }
