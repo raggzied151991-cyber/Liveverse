@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'data/asset_catalog.dart';
+import '../data/asset_catalog.dart';
 
 const _ink = Color(0xFF17212B);
 const _brand = Color(0xFF287C78);
