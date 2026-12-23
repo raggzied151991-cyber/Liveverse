@@ -31,3 +31,14 @@ A production economy requires legal and age-appropriate review, a payment provid
 
 ## Existing monetization direction
 The project notes currently propose 100 coins = 1 Tunisian dinar, recharge starting from 1 dinar, gifts starting from 1 coin, and free daily gifts. This is a product concept only, not a verified exchange rate or implemented payment promise. All prices and conversion rules must be reviewed before launch.
+
+
+## Visual art direction — animated gifts
+- Use polished, premium 3D objects with rounded, readable silhouettes and realistic materials.
+- Primary palette: warm gold, ruby red, pearl white, soft teal and occasional lavender. Avoid harsh neon and excessive bloom.
+- Gift animation target: about 6–7 seconds, designed as a short cinematic loop with a clear beginning, reveal, hero moment and gentle finish.
+- Example signature gift: a ruby-red present with a sculpted gold ribbon; the lid rises, warm light appears, glossy hearts and small gold stars float out, ribbons curl around the gift, then the scene settles.
+- Keep the main object centered and large enough to read on a phone screen. Use transparent backgrounds where supported so the gift overlays the live video.
+- Do not obscure the host's face or important chat controls; animation should occupy a bounded central overlay and fade away automatically.
+- Each gift should have its own recognizable motion language, duration, sound toggle and reduced-motion alternative.
+- Keep the animation visual only in the prototype; sending a gift must never imply a real purchase or payout until secure payment and ledger services are integrated.
