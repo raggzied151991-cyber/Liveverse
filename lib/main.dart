@@ -232,8 +232,51 @@ class InboxScreen extends StatelessWidget {
   Widget build(BuildContext context) => const EmptyState(icon: Icons.notifications_none, title: 'Inbox', subtitle: 'Your messages and notifications will appear here.');
 }
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  String _displayName = 'Your LIVEVERSE profile';
+  String _username = 'your_username';
+  String _bio = 'Your story starts here.';
+
+  Future<void> _editProfile() async {
+    final name = TextEditingController(text: _displayName);
+    final username = TextEditingController(text: _username);
+    final bio = TextEditingController(text: _bio);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit profile'),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: name, decoration: const InputDecoration(labelText: 'Display name', prefixIcon: Icon(Icons.person_outline))),
+            TextField(controller: username, decoration: const InputDecoration(labelText: 'Username', prefixIcon: Icon(Icons.alternate_email))),
+            TextField(controller: bio, maxLines: 3, decoration: const InputDecoration(labelText: 'Bio', prefixIcon: Icon(Icons.edit_note))),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Save')),
+        ],
+      ),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _displayName = name.text.trim().isEmpty ? 'LIVEVERSE creator' : name.text.trim();
+        _username = username.text.trim().replaceAll('@', '').replaceAll(' ', '_');
+        _bio = bio.text.trim();
+      });
+    }
+    name.dispose();
+    username.dispose();
+    bio.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -242,7 +285,17 @@ class ProfileScreen extends StatelessWidget {
         Container(
           height: 176,
           decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFB9D2CE), Color(0xFFE7DCCB)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
-          child: const Align(alignment: Alignment.topRight, child: Padding(padding: EdgeInsets.all(16), child: Icon(Icons.settings_outlined, color: ink))),
+          child: Align(
+            alignment: Alignment.topRight,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: IconButton(
+                tooltip: 'Edit profile',
+                onPressed: _editProfile,
+                icon: const Icon(Icons.settings_outlined, color: ink),
+              ),
+            ),
+          ),
         ),
         Transform.translate(
           offset: const Offset(0, -42),
@@ -251,9 +304,9 @@ class ProfileScreen extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const CircleAvatar(radius: 48, backgroundColor: Colors.white, child: CircleAvatar(radius: 44, backgroundColor: Color(0xFFD8E2E8), child: Icon(Icons.person, size: 48, color: ink))),
               const SizedBox(height: 10),
-              const Text('Your LIVEVERSE profile', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: ink)),
+              Text(_displayName, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: ink)),
               const SizedBox(height: 4),
-              const Text('@your_username', style: TextStyle(color: muted)),
+              Text('@$_username', style: const TextStyle(color: muted)),
               const SizedBox(height: 14),
               const Row(children: [
                 ProfileStat(value: '0', label: 'Following'),
@@ -263,7 +316,7 @@ class ProfileScreen extends StatelessWidget {
                 ProfileStat(value: '0', label: 'Likes'),
               ]),
               const SizedBox(height: 18),
-              const Text('Your story starts here.', style: TextStyle(color: ink, fontSize: 14)),
+              Text(_bio, style: const TextStyle(color: ink, fontSize: 14)),
               const SizedBox(height: 22),
               const Divider(color: Color(0xFFE1E6E8)),
               const SizedBox(height: 16),
