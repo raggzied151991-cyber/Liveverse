@@ -46,9 +46,8 @@ void main() {
   });
 
   testWidgets('profile details can be edited in local preview', (tester) async {
-    await tester.pumpWidget(const LiveverseApp());
-    await tester.tap(find.byIcon(Icons.person_outline));
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(const MaterialApp(home: ProfileScreen()));
+    await tester.pump();
 
     await tester.tap(find.byTooltip('Edit profile'));
     await tester.pumpAndSettle();
