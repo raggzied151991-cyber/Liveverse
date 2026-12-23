@@ -172,27 +172,33 @@ class RoomTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 156,
-      margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22)),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          Positioned(right: -18, bottom: -38, child: Icon(Icons.person, size: 190, color: Colors.white.withValues(alpha: .48))),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: Colors.white.withValues(alpha: .8), borderRadius: BorderRadius.circular(20)), child: Text(tag, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: brand))),
-              const Spacer(),
-              Text(name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
-              const SizedBox(height: 3),
-              Text(topic, style: const TextStyle(fontSize: 12, color: ink)),
-              const SizedBox(height: 7),
-              Row(children: [const Icon(Icons.visibility, size: 14, color: ink), const SizedBox(width: 4), Text(viewers, style: const TextStyle(fontSize: 12, color: ink)), const SizedBox(width: 10), const Icon(Icons.circle, size: 7, color: Color(0xFFCE5B55)), const SizedBox(width: 4), const Text('LIVE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: ink))]),
-            ]),
-          ),
-        ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(22),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const LiveRoomDemoScreen()),
+      ),
+      child: Container(
+        height: 156,
+        margin: const EdgeInsets.only(bottom: 14),
+        decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(22)),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          children: [
+            Positioned(right: -18, bottom: -38, child: Icon(Icons.person, size: 190, color: Colors.white.withValues(alpha: .48))),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: Colors.white.withValues(alpha: .8), borderRadius: BorderRadius.circular(20)), child: Text(tag, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: brand))),
+                const Spacer(),
+                Text(name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
+                const SizedBox(height: 3),
+                Text(topic, style: const TextStyle(fontSize: 12, color: ink)),
+                const SizedBox(height: 7),
+                Row(children: [const Icon(Icons.visibility, size: 14, color: ink), const SizedBox(width: 4), Text(viewers, style: const TextStyle(fontSize: 12, color: ink)), const SizedBox(width: 10), const Icon(Icons.circle, size: 7, color: Color(0xFFCE5B55)), const SizedBox(width: 4), const Text('LIVE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: ink))]),
+              ]),
+            ),
+          ],
+        ),
       ),
     );
   }
