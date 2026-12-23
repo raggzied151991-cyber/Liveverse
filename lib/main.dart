@@ -354,9 +354,9 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
       Wrap(spacing: 12, runSpacing: 14,
         children: LiveverseAssetCatalog.vipTiers.map((tier) => _badgeTile(
           tier.label, tier.level,
-          [const Color(0xFFB9C6D4), const Color(0xFFC6A7D8), const Color(0xFFE0B76D), const Color(0xFFB77B69)][i % 4],
+          [const Color(0xFFB9C6D4), const Color(0xFFC6A7D8), const Color(0xFFE0B76D), const Color(0xFFB77B69)][(tier.level - 1) % 4],
           Icons.workspace_premium,
-        )),
+        )).toList(),
       ),
     ],
   );
@@ -375,7 +375,7 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
           '${band.firstLevel.toString().padLeft(2, '0')}–${band.lastLevel}',
           band.band - 1, Color.lerp(const Color(0xFF8DA7B8), const Color(0xFFE2B65F), (band.band - 1) / 9)!,
           Icons.shield,
-        )),
+        )).toList(),
       ),
       const SizedBox(height: 10),
       const Text('Level 100 · Ultimate Legend',
@@ -384,7 +384,7 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
   );
 
   Widget _roleGallery() => Wrap(spacing: 10, runSpacing: 12, children: [
-    LiveverseAssetCatalog.roles.asMap().entries.map((entry) {
+    ...LiveverseAssetCatalog.roles.asMap().entries.map((entry) {
       final i = entry.key;
       final role = entry.value;
       const colors = [Color(0xFFE1B65E), Color(0xFF9B8BC7), Color(0xFF7FA9A1), Color(0xFF7F9EBB), Color(0xFFC58D78), Color(0xFFB9A1C8)];
