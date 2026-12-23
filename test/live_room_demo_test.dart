@@ -35,7 +35,7 @@ void main() {
 
     expect(find.text('You sent Heart · demo'), findsOneWidget);
   });
-}
+
   testWidgets('profile details can be edited in local preview', (tester) async {
     await tester.pumpWidget(const LiveverseApp());
     await tester.tap(find.byIcon(Icons.person_outline));
@@ -55,4 +55,4 @@ void main() {
     expect(find.text('@creator_01'), findsOneWidget);
     expect(find.text('Hello community'), findsOneWidget);
   });
-}\n
+}
