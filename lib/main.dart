@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'data/asset_catalog.dart';
 
 void main() {
   runApp(const LiveverseApp());
@@ -351,8 +352,8 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: ink)),
       const SizedBox(height: 12),
       Wrap(spacing: 12, runSpacing: 14,
-        children: List.generate(10, (i) => _badgeTile(
-          'VIP ${i + 1}', i,
+        children: LiveverseAssetCatalog.vipTiers.map((tier) => _badgeTile(
+          tier.label, tier.level,
           [const Color(0xFFB9C6D4), const Color(0xFFC6A7D8), const Color(0xFFE0B76D), const Color(0xFFB77B69)][i % 4],
           Icons.workspace_premium,
         )),
@@ -370,9 +371,9 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
           style: TextStyle(color: muted)),
       const SizedBox(height: 12),
       Wrap(spacing: 10, runSpacing: 12,
-        children: List.generate(10, (i) => _badgeTile(
-          '${(i * 10 + 1).toString().padLeft(2, '0')}–${(i == 9 ? 100 : i * 10 + 10)}',
-          i, Color.lerp(const Color(0xFF8DA7B8), const Color(0xFFE2B65F), i / 9)!,
+        children: LiveverseAssetCatalog.supportBands.map((band) => _badgeTile(
+          '${band.firstLevel.toString().padLeft(2, '0')}–${band.lastLevel}',
+          band.band - 1, Color.lerp(const Color(0xFF8DA7B8), const Color(0xFFE2B65F), (band.band - 1) / 9)!,
           Icons.shield,
         )),
       ),
@@ -383,12 +384,13 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
   );
 
   Widget _roleGallery() => Wrap(spacing: 10, runSpacing: 12, children: [
-    _badgeTile('OWNER', 1, const Color(0xFFE1B65E), Icons.diamond),
-    _badgeTile('SUPER ADMIN', 2, const Color(0xFF9B8BC7), Icons.admin_panel_settings),
-    _badgeTile('ADMIN', 3, const Color(0xFF7FA9A1), Icons.verified_user),
-    _badgeTile('MODERATOR', 4, const Color(0xFF7F9EBB), Icons.shield),
-    _badgeTile('AGENCY', 5, const Color(0xFFC58D78), Icons.groups),
-    _badgeTile('CREATOR', 6, const Color(0xFFB9A1C8), Icons.star),
+    LiveverseAssetCatalog.roles.asMap().entries.map((entry) {
+      final i = entry.key;
+      final role = entry.value;
+      const colors = [Color(0xFFE1B65E), Color(0xFF9B8BC7), Color(0xFF7FA9A1), Color(0xFF7F9EBB), Color(0xFFC58D78), Color(0xFFB9A1C8)];
+      const icons = [Icons.diamond, Icons.admin_panel_settings, Icons.verified_user, Icons.shield, Icons.groups, Icons.star];
+      return _badgeTile(role.title.toUpperCase(), i + 1, colors[i], icons[i]);
+    }),
   ]);
 
   Widget _giftGallery() => Column(
@@ -436,14 +438,21 @@ class _AssetGalleryScreenState extends State<AssetGalleryScreen>
       ),
       const SizedBox(height: 12),
       Wrap(spacing: 10, runSpacing: 10, children: [
-        _giftChip(Icons.favorite, 'Heart'),
-        _giftChip(Icons.star, 'Star'),
-        _giftChip(Icons.local_florist, 'Flower'),
-        _giftChip(Icons.workspace_premium, 'Crown'),
-        _giftChip(Icons.celebration, 'Celebration'),
+        for (final gift in LiveverseAssetCatalog.gifts)
+          _giftChip(_giftIcon(gift.id), '${gift.title} · ${gift.demoCoins}'),
       ]),
     ],
   );
+
+  IconData _giftIcon(String id) {
+    switch (id) {
+      case 'heart': return Icons.favorite;
+      case 'star': return Icons.star;
+      case 'flower': return Icons.local_florist;
+      case 'crown': return Icons.workspace_premium;
+      default: return Icons.celebration;
+    }
+  }
 
   Widget _giftChip(IconData icon, String label) => Chip(
     avatar: Icon(icon, color: brand, size: 18),
