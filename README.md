@@ -23,3 +23,10 @@ This first milestone is a front-end prototype. Real video streaming, authenticat
 - Clear reporting and moderation pathways before public launch.
 - No display of sensitive personal information.
 - Monetization must be transparent and age-appropriate.
+
+## Visual asset catalogue
+- `assets/ASSET_MANIFEST.json` defines VIP frames (10), SUPPORT badges (100), role insignia, nameplates, and animated gift families.
+- `docs/VISUAL_ASSET_SYSTEM.md` records the approved visual direction and motion requirements.
+- `docs/ASSET_ACQUISITION_AND_LICENSES.md` defines the rights checks required before adding any third-party artwork.
+
+The catalogue is a plan and metadata structure; final licensed artwork and animation files still need to be supplied or commissioned and then integrated into the Flutter UI.
