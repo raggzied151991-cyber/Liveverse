@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "project": "LIVEVERSE",
+  "status": "catalogue_and_integration_plan",
+  "policy": "Only original, commissioned, public-domain, or explicitly licensed assets may be added. Do not copy proprietary app artwork, logos, animations, or sound effects.",
+  "families": {
+    "vip_frames": {
+      "count": 10,
+      "ids": [
+        "vip_01",
+        "vip_02",
+        "vip_03",
+        "vip_04",
+        "vip_05",
+        "vip_06",
+        "vip_07",
+        "vip_08",
+        "vip_09",
+        "vip_10"
+      ],
+      "formats": [
+        "webp",
+        "png"
+      ],
+      "animation_optional": true
+    },
+    "support_badges": {
+      "count": 100,
+      "ids_pattern": "support_001..support_100",
+      "formats": [
+        "webp",
+        "png"
+      ],
+      "animation_optional": true
+    },
+    "roles": {
+      "ids": [
+        "owner",
+        "super_admin",
+        "admin",
+        "moderator",
+        "agency",
+        "creator"
+      ],
+      "formats": [
+        "webp",
+        "png"
+      ],
+      "animation_optional": true
+    },
+    "nameplates": {
+      "ids": [
+        "vip",
+        "support",
+        "creator",
+        "moderator",
+        "agency",
+        "achievement"
+      ],
+      "formats": [
+        "webp",
+        "png"
+      ],
+      "animation_optional": true
+    },
+    "gifts": {
+      "ids": [
+        "gift_heart",
+        "gift_star",
+        "gift_cake_live_fest",
+        "gift_flower",
+        "gift_crown",
+        "gift_signature"
+      ],
+      "formats": [
+        "lottie_json",
+        "riv",
+        "webm"
+      ],
+      "target_duration_seconds": [
+        6,
+        7
+      ],
+      "reduced_motion_fallback_required": true
+    }
+  },
+  "required_metadata": [
+    "asset_id",
+    "title",
+    "family",
+    "creator_or_source",
+    "license_name",
+    "license_url_or_contract_reference",
+    "attribution_required",
+    "commercial_use_allowed",
+    "modification_allowed",
+    "file_format",
+    "dimensions",
+    "file_sha256"
+  ],
+  "integration_rules": {
+    "vip_and_support_are_separate": true,
+    "role_badges_are_permission_controlled": true,
+    "animations_need_static_fallback": true,
+    "respect_reduced_motion": true,
+    "avoid_covering_host_face_or_live_controls": true,
+    "lazy_load_and_cache": true,
+    "do_not_claim_missing_assets_are_integrated": true
+  }
+}
