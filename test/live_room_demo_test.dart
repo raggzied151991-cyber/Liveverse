@@ -35,3 +35,4 @@ void main() {
 
     expect(find.text('You sent Heart · demo'), findsOneWidget);
   });
+}
