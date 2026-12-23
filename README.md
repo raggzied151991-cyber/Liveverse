@@ -36,6 +36,9 @@ This repository remains a front-end prototype. Real video streaming, authenticat
 
 The catalogue is a plan and metadata structure; final licensed artwork and animation files still need to be supplied or commissioned and then integrated into the Flutter UI.
 
+## Production architecture and release gates
+See [docs/PRODUCTION_ARCHITECTURE_AND_RELEASE_GATES.md](docs/PRODUCTION_ARCHITECTURE_AND_RELEASE_GATES.md) for service boundaries, proposed API contracts, security requirements and the release checklist.
+
 ## Not yet production-ready
 The live-room screen is an interaction preview only. It does not capture camera or microphone input, publish a stream, deliver messages to other users, or persist likes and gifts. The following work is still required before a public release:
 - Secure sign-in, account recovery, profiles, database and access-control rules.
