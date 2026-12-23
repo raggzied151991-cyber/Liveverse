@@ -21,6 +21,8 @@ jobs:
           cache: true
       - name: Generate missing Android platform files
         run: flutter create --platforms=android --org com.liveverse --project-name liveverse .
+      - name: Remove generated starter test
+        run: rm -f test/widget_test.dart
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
